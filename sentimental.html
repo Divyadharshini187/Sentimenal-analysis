@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Score Sentiment Analyzer</title>
+  <link rel="stylesheet" href="sentimentalcss.css"> <!-- Link to your CSS file -->
+</head>
+<body>
+  
+
+  <h1>🎓 Exam Score Sentiment Analyzer</h1>
+
+  <input type="number" id="score" placeholder="Enter your score (0–100)">
+  <br><br>
+  <button onclick="getSentiment()">Analyze</button>
+
+  <div id="result"></div>
+
+  <footer>Built by Divi 💻</footer>
+
+  <script>
+    async function getSentiment() {
+      const score = document.getElementById('score').value;
+      if (!score || score < 0 || score > 100) {
+        document.getElementById('result').innerText = "⚠️ Please enter a valid score between 0 and 100.";
+        return;
+      }
+
+      const response = await fetch('/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ score: score })
+      });
+
+      const data = await response.json();
+      document.getElementById('result').innerText =
+        `Sentiment: ${data.sentiment}\nComment: "${data.comment}"`;
+    }
+    fetch('/predict', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ score: score })
+});
+  </script>
+</body>
+<script src="sentimentajs.js"></script>
+</html>
